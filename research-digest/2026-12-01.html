@@ -1,0 +1,386 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+      <link rel="stylesheet" href="../assets/site.css">
+      <style>
+        :root {
+          --paper:#fffdf9; --page:#efece5; --ink:#23272c; --ink-soft:#4c525a;
+          --muted:#8b9099; --rule:#e7e2d7; --rule-strong:#cfc8b9; --accent:#0b4a6f;
+        }
+        html, body { margin:0; }
+        body {
+          background:var(--page); color:var(--ink);
+          font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+          font-size:17px; line-height:1.6;
+          -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+          padding:28px 18px 90px;
+        }
+        .sans { font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; }
+        .sheet {
+          max-width:800px; margin:0 auto; background:var(--paper);
+          padding:60px 68px 76px;
+          border:1px solid var(--rule);
+          box-shadow:0 1px 2px rgba(20,20,30,.04), 0 24px 60px rgba(30,30,45,.07);
+        }
+
+        /* ---- Masthead ---- */
+        .masthead { text-align:center; border-bottom:3px double var(--rule-strong); padding-bottom:24px; }
+        .masthead .eyebrow {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:11px; letter-spacing:.34em; text-transform:uppercase;
+          color:var(--muted); margin:0 0 12px;
+        }
+        .masthead h1 { margin:0; font-size:42px; font-weight:700; letter-spacing:.005em; line-height:1.08; color:#1a1d21; }
+        .masthead .meta {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:13px; letter-spacing:.03em; color:var(--ink-soft); margin:14px 0 0;
+        }
+        .masthead .meta .dot { color:var(--rule-strong); margin:0 9px; }
+
+        /* ---- Toolbar ---- */
+        .toolbar { display:flex; justify-content:center; margin:18px 0 0; }
+        #filter-btn {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          background:transparent; border:1px solid var(--rule-strong); color:var(--ink-soft);
+          padding:7px 15px; border-radius:2px; font-size:12px; letter-spacing:.05em;
+          cursor:pointer; transition:all .18s ease;
+        }
+        #filter-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+        /* ---- Contents (table of contents) ---- */
+        .contents { margin:34px 0 6px; }
+        .contents-title {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          text-align:center; font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+          color:var(--muted); margin:0 0 20px;
+        }
+        .toc-field { margin:0 0 18px; }
+        .toc-fname { font-size:18px; font-weight:600; text-decoration:none; }
+        .toc-fname:hover { text-decoration:underline; }
+        .toc-fcount {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; color:var(--muted); margin-left:8px;
+        }
+        .toc-list { list-style:none; margin:7px 0 0; padding:0; }
+        .toc-row { display:flex; align-items:baseline; padding:2px 0; font-size:15.5px; }
+        .toc-row a { color:var(--ink-soft); text-decoration:none; white-space:nowrap; }
+        .toc-row a:hover { color:var(--accent); }
+        .toc-lead { flex:1; border-bottom:1px dotted var(--rule-strong); margin:0 9px; position:relative; top:-4px; }
+        .toc-row .n {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12.5px; color:var(--muted);
+        }
+
+        /* ---- Field section ---- */
+        .field-header {
+          display:flex; align-items:baseline; gap:15px;
+          margin:64px 0 6px; padding-bottom:10px; border-bottom:2px solid currentColor;
+        }
+        .field-header .rn { font-size:20px; font-weight:600; opacity:.5; }
+        .field-header .ft { font-size:31px; font-weight:700; letter-spacing:.005em; }
+        .field-header .fc {
+          margin-left:auto; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; letter-spacing:.06em; opacity:.6; align-self:center;
+        }
+
+        /* ---- Journal sub-header ---- */
+        .journal-header {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; font-weight:600; letter-spacing:.19em; text-transform:uppercase;
+          color:var(--muted); margin:34px 0 2px;
+        }
+
+        /* ---- Paper entry ---- */
+        .paper { padding:22px 0 24px; border-bottom:1px solid var(--rule); }
+        .paper-head { display:flex; justify-content:space-between; align-items:flex-start; gap:22px; }
+        .paper-title { margin:0; font-size:20px; line-height:1.34; font-weight:600; color:#1c1f23; flex:1; }
+        .paper-title .pn {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:13px; font-weight:600; color:var(--muted); margin-right:9px;
+        }
+        .paper-authors { margin:8px 0 0; font-style:italic; font-size:15.5px; color:var(--ink-soft); }
+        .paper-summary { margin:11px 0 0; font-size:16px; line-height:1.58; color:var(--ink); }
+        .paper-meta {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; letter-spacing:.02em; color:var(--muted);
+          margin:12px 0 0; display:flex; flex-wrap:wrap; gap:8px 18px;
+        }
+        .paper-meta a { color:var(--accent); text-decoration:none; }
+        .paper-meta a:hover { text-decoration:underline; }
+        .paper-abstract {
+          margin:14px 0 0; padding:1px 0 1px 20px; border-left:2px solid var(--rule-strong);
+          font-size:14.5px; line-height:1.66; color:var(--ink-soft);
+          text-align:justify; hyphens:auto;
+        }
+        .paper-abstract .lbl {
+          display:block; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+          color:var(--muted); margin:0 0 6px;
+        }
+
+        /* ---- Star rating ---- */
+        .star-rating { display:inline-flex; flex-direction:row-reverse; gap:3px; flex-shrink:0; }
+        .star-rating input { display:none; }
+        .star-rating label { font-size:17px; color:#ded8ca; cursor:pointer; transition:color .1s; }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label { color:#c19a35; }
+
+        /* ---- Admin ---- */
+        .admin-controls { position:fixed; top:20px; right:20px; z-index:1000; display:none; }
+        .save-btn {
+          background:var(--accent); color:#fff; border:none; padding:10px 20px;
+          border-radius:4px; cursor:pointer; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.15);
+        }
+
+        @media print { .admin-controls, .star-rating, .toolbar { display:none !important; }
+          body { background:#fff; padding:0; } .sheet { box-shadow:none; border:none; } }
+        @media (max-width:640px) {
+          .sheet { padding:34px 22px 46px; }
+          .masthead h1 { font-size:31px; }
+          .field-header .ft { font-size:25px; }
+          .field-header .fc { display:none; }
+          .paper-head { flex-direction:column; gap:10px; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="admin-controls" id="admin-ui">
+        <button class="save-btn" onclick="savePage()">💾 Save Ratings</button>
+      </div>
+      <a id="top"></a>
+      <div class="sheet">
+        <header class="masthead">
+          <p class="eyebrow">Maohua Nie · Research Digest</p>
+          <h1>Bi-weekly Research Digest</h1>
+          <p class="meta">16 Nov 2026 – 30 Nov 2026<span class="dot">◆</span>7 papers across 3 fields</p>
+        </header>
+
+        <div class="toolbar">
+          <button id="filter-btn" onclick="toggleTopPicks()">★ Show top picks (4★+)</button>
+        </div>
+
+        <nav class="contents">
+          <p class="contents-title">Contents</p>
+    <div class="toc-field"><a class="toc-fname" href="#field-economics" style="color:#1c5d54">I. Economics</a><span class="toc-fcount">4</span><ul class="toc-list"><li class="toc-row"><a href="#journal-economics-management-science">Management Science</a><span class="toc-lead"></span><span class="n">3</span></li><li class="toc-row"><a href="#journal-economics-theory-and-decision">Theory and Decision</a><span class="toc-lead"></span><span class="n">1</span></li></ul></div><div class="toc-field"><a class="toc-fname" href="#field-psychology" style="color:#8a2b3a">II. Psychology</a><span class="toc-fcount">2</span><ul class="toc-list"><li class="toc-row"><a href="#journal-psychology-psychonomic-bulletin-review">Psychonomic Bulletin &amp; Review</a><span class="toc-lead"></span><span class="n">1</span></li><li class="toc-row"><a href="#journal-psychology-journal-of-experimental-psychology-learning-memory-and-cognition">Journal of Experimental Psychology: Learning, Memory, and Cognition</a><span class="toc-lead"></span><span class="n">1</span></li></ul></div><div class="toc-field"><a class="toc-fname" href="#field-neuroscience" style="color:#3d3a78">III. Neuroscience</a><span class="toc-fcount">1</span><ul class="toc-list"><li class="toc-row"><a href="#journal-neuroscience-plos-computational-biology">PLOS Computational Biology</a><span class="toc-lead"></span><span class="n">1</span></li></ul></div></nav><a id="field-economics"></a><h2 class="field-header" data-field="economics" style="color:#1c5d54"><span class="rn">I</span><span class="ft">Economics</span><span class="fc">4 papers</span></h2><a id="journal-economics-management-science"></a><h3 class="journal-header" data-group="economics-management-science">Management Science</h3>
+                <div id="paper-10-1287-mnsc-2024-05050" class="paper-item paper" data-field="economics" data-group="economics-management-science">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">1</span>Sample Range as Subjective Variability and Implications for Experience-Based Decision Making</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1287-mnsc-2024-05050">
+                      <input type="radio" id="star5-paper-10-1287-mnsc-2024-05050" name="rating-paper-10-1287-mnsc-2024-05050" value="5"><label for="star5-paper-10-1287-mnsc-2024-05050">★</label>
+                      <input type="radio" id="star4-paper-10-1287-mnsc-2024-05050" name="rating-paper-10-1287-mnsc-2024-05050" value="4"><label for="star4-paper-10-1287-mnsc-2024-05050">★</label>
+                      <input type="radio" id="star3-paper-10-1287-mnsc-2024-05050" name="rating-paper-10-1287-mnsc-2024-05050" value="3"><label for="star3-paper-10-1287-mnsc-2024-05050">★</label>
+                      <input type="radio" id="star2-paper-10-1287-mnsc-2024-05050" name="rating-paper-10-1287-mnsc-2024-05050" value="2"><label for="star2-paper-10-1287-mnsc-2024-05050">★</label>
+                      <input type="radio" id="star1-paper-10-1287-mnsc-2024-05050" name="rating-paper-10-1287-mnsc-2024-05050" value="1"><label for="star1-paper-10-1287-mnsc-2024-05050">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Liu, T., Scheibehenne, B.</p>
+                  <p class='paper-summary'>This paper demonstrates that people use sample range rather than variance as a heuristic for judging variability, and shows this biases risk perception and valuations of uncertain rewards across four experiments and a cognitive model. It has direct implications for experience-based risky decision making, overconfidence, and distributional learning.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.53</span><span><a href='https://doi.org/10.1287/mnsc.2024.05050' target='_blank' rel='noopener noreferrer'>doi.org/10.1287/mnsc.2024.05050</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Variance and standard deviation are common metrics of statistical variability in the management and decision-making literature. In everyday contexts, however, information about sample range prevails. Range is arguably easier to comprehend and compute than variance, yet it often yields equivalent judgments about variability. Hence, we reason that decision makers often rely on range to judge variability. We test this hypothesis across four behavioral experiments (total n = 1,093). When comparing the variability of two number sets, decision makers predominantly based their judgments on sample range rather than sample variance when the two metrics disagree (experiment 1). Sample range tends to increase with sample size, whereas sample variance does not. Consistent with the range as variability hypothesis, decision makers perceived distributions as more variable after observing larger samples (experiment 2). This perceived variability, in turn, influenced risky decisions, as larger sample sizes led to decreased valuations of uncertain rewards for risk-averse decision makers (experiment 3). In further support of the hypothesis, when asked to mentally simulate new samples from a previously experienced distribution, participants generated more numbers within the observed range and fewer numbers outside of it than the true distribution implies (experiment 4). To model the data, we propose a “cognitive fence” idea as a potential psychological explanation for how experience shapes subjective variability. We conclude by discussing implications for research on overconfidence, distributional learning, risk perception, and communication. This paper was accepted by Jack Soll, behavioral economics and decision analysis. Supplemental Material: The online appendix and data files are available at https://doi.org/10.1287/mnsc.2024.05050 .</div>
+                </div>
+                
+                <div id="paper-10-1287-mnsc-2024-06826" class="paper-item paper" data-field="economics" data-group="economics-management-science">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">2</span>The Asymmetry in Responsible Investing Preferences and Beliefs</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1287-mnsc-2024-06826">
+                      <input type="radio" id="star5-paper-10-1287-mnsc-2024-06826" name="rating-paper-10-1287-mnsc-2024-06826" value="5"><label for="star5-paper-10-1287-mnsc-2024-06826">★</label>
+                      <input type="radio" id="star4-paper-10-1287-mnsc-2024-06826" name="rating-paper-10-1287-mnsc-2024-06826" value="4"><label for="star4-paper-10-1287-mnsc-2024-06826">★</label>
+                      <input type="radio" id="star3-paper-10-1287-mnsc-2024-06826" name="rating-paper-10-1287-mnsc-2024-06826" value="3"><label for="star3-paper-10-1287-mnsc-2024-06826">★</label>
+                      <input type="radio" id="star2-paper-10-1287-mnsc-2024-06826" name="rating-paper-10-1287-mnsc-2024-06826" value="2"><label for="star2-paper-10-1287-mnsc-2024-06826">★</label>
+                      <input type="radio" id="star1-paper-10-1287-mnsc-2024-06826" name="rating-paper-10-1287-mnsc-2024-06826" value="1"><label for="star1-paper-10-1287-mnsc-2024-06826">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Humphrey, J., Kogan, S., Sagi, J., Starks, L.</p>
+                  <p class='paper-summary'>This paper uses experiments to show that investors respond more strongly to negative than positive environmental/social externalities in portfolio decisions, an asymmetry comparable in magnitude to loss aversion, and also documents asymmetric effects on beliefs about future performance.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.48</span><span><a href='https://doi.org/10.1287/mnsc.2024.06826' target='_blank' rel='noopener noreferrer'>doi.org/10.1287/mnsc.2024.06826</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Empirical stylized facts in the literature concerning “sin” versus “angel” stocks display marked asymmetries in investor behavior. Through a set of experiments, we examine whether such biases can be micro-founded via individuals’ preferences and belief formations. With respect to portfolio allocation decisions, we find that the responses to negative environmental and social externalities are several times larger in magnitude than their responses to comparable positive externalities, ceteris paribus. Negative externalities also modestly increase pessimism about future investment performance, whereas positive externalities have little discernible effect on beliefs. This asymmetry is pervasive across our sample, exhibits heterogeneity across individuals, and is comparable to or greater in magnitude than estimates observed in loss aversion analyses. These findings help rationalize several existing stylized empirical facts documented in the responsible investing literature and carry implications for the growing body of theoretical work modeling the role of nonpecuniary investor preferences in asset pricing. This paper was accepted by Marie Claire Villeval, behavioral economics and decision analysis. Supplemental Material: The online appendix and data files are available at https://doi.org/10.1287/mnsc.2024.06826 .</div>
+                </div>
+                
+                <div id="paper-10-1287-mnsc-2023-00747" class="paper-item paper" data-field="economics" data-group="economics-management-science">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">3</span>Human Performance at Solving 0-1 Knapsack Problems: Results from a Large-Scale Field Experiment</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1287-mnsc-2023-00747">
+                      <input type="radio" id="star5-paper-10-1287-mnsc-2023-00747" name="rating-paper-10-1287-mnsc-2023-00747" value="5"><label for="star5-paper-10-1287-mnsc-2023-00747">★</label>
+                      <input type="radio" id="star4-paper-10-1287-mnsc-2023-00747" name="rating-paper-10-1287-mnsc-2023-00747" value="4"><label for="star4-paper-10-1287-mnsc-2023-00747">★</label>
+                      <input type="radio" id="star3-paper-10-1287-mnsc-2023-00747" name="rating-paper-10-1287-mnsc-2023-00747" value="3"><label for="star3-paper-10-1287-mnsc-2023-00747">★</label>
+                      <input type="radio" id="star2-paper-10-1287-mnsc-2023-00747" name="rating-paper-10-1287-mnsc-2023-00747" value="2"><label for="star2-paper-10-1287-mnsc-2023-00747">★</label>
+                      <input type="radio" id="star1-paper-10-1287-mnsc-2023-00747" name="rating-paper-10-1287-mnsc-2023-00747" value="1"><label for="star1-paper-10-1287-mnsc-2023-00747">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Agarwal, S., Goh, J., Qian, W., Zou, X.</p>
+                  <p class='paper-summary'>A large-scale field experiment with ~18 million players examines what makes knapsack problem instances harder for humans to solve, finding that optimality gaps from heuristic algorithms better predict human-perceived difficulty than classical computational measures. The study also documents learning effects across repeated attempts.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.42</span><span><a href='https://doi.org/10.1287/mnsc.2023.00747' target='_blank' rel='noopener noreferrer'>doi.org/10.1287/mnsc.2023.00747</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>The 0-1 knapsack problem is a fundamental problem of discrete choice that permeates many diverse fields and applications, but relatively little is known about what instances human solvers find more difficult than others. This paper reports the results of the first large-scale randomized controlled field experiment investigating this question, conducted in partnership with a global mobile gaming platform. A total of 100,000 different knapsack instances were predesigned for this study and randomly assigned to each player attempt at the knapsack problem. For our base-case analysis, there were 17,950,838 distinct player accounts who made a total of 150,284,195 submitted solution attempts. Contrary to expectations, players performed better on problems that were rated as more difficult by two traditional measures of knapsack difficulty (the Pearson correlation between value and weight vectors and Sahni complexity), but performed worse on problem instances that featured large optimality gaps from a suite of heuristic solution algorithms. These suggest that optimality gaps can serve as promising measures of human-perceived knapsack difficulty and potentially could be used to measure human-perceived problem difficulty for other types of discrete choice problems. We found evidence that players improved their performance with repeated attempts at the knapsack task overall, but less-experienced players of the mobile game improved more quickly than more-experienced players. Through the construction of a new measure of human-perceived difficulty rating for each knapsack instance, we found evidence that players who were assigned to instances with a higher difficulty rating in the past tended to perform better on future attempts. This paper was accepted by Manel Baucells, behavioral economics and decision analysis. Funding: S. Agarwal’s research is supported by the Ministry of Education, Singapore, under its Social Science and Humanities Research Thematic [Grant SSRC2024-SSHRTG-022] and the National Natural Science Foundation of China [Grant 72495154]. J. Goh’s research is supported by a Startup [Grant R-314-000-110-133] and a 2021 Humanities and Social Sciences Faculty Research Fellowship from the National University of Singapore. Supplemental Material: The online appendix and data files are available at https://doi.org/10.1287/mnsc.2023.00747 .</div>
+                </div>
+                <a id="journal-economics-theory-and-decision"></a><h3 class="journal-header" data-group="economics-theory-and-decision">Theory and Decision</h3>
+                <div id="paper-10-1007-s11238-026-10167-y" class="paper-item paper" data-field="economics" data-group="economics-theory-and-decision">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">4</span>Measuring ambiguity attitudes without incentives: evidence from an introspection-based method</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1007-s11238-026-10167-y">
+                      <input type="radio" id="star5-paper-10-1007-s11238-026-10167-y" name="rating-paper-10-1007-s11238-026-10167-y" value="5"><label for="star5-paper-10-1007-s11238-026-10167-y">★</label>
+                      <input type="radio" id="star4-paper-10-1007-s11238-026-10167-y" name="rating-paper-10-1007-s11238-026-10167-y" value="4"><label for="star4-paper-10-1007-s11238-026-10167-y">★</label>
+                      <input type="radio" id="star3-paper-10-1007-s11238-026-10167-y" name="rating-paper-10-1007-s11238-026-10167-y" value="3"><label for="star3-paper-10-1007-s11238-026-10167-y">★</label>
+                      <input type="radio" id="star2-paper-10-1007-s11238-026-10167-y" name="rating-paper-10-1007-s11238-026-10167-y" value="2"><label for="star2-paper-10-1007-s11238-026-10167-y">★</label>
+                      <input type="radio" id="star1-paper-10-1007-s11238-026-10167-y" name="rating-paper-10-1007-s11238-026-10167-y" value="1"><label for="star1-paper-10-1007-s11238-026-10167-y">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Aydogan, I., Montoya-Villalobos, M., Berger, L.</p>
+                  <p class='paper-summary'>The paper proposes and tests an introspection-based method for measuring ambiguity attitudes without financial incentives, contributing to the measurement of individual differences in uncertainty preferences.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.37</span><span><a href='https://doi.org/10.1007/s11238-026-10167-y' target='_blank' rel='noopener noreferrer'>doi.org/10.1007/s11238-026-10167-y</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Not available.</div>
+                </div>
+                <a id="field-psychology"></a><h2 class="field-header" data-field="psychology" style="color:#8a2b3a"><span class="rn">II</span><span class="ft">Psychology</span><span class="fc">2 papers</span></h2><a id="journal-psychology-psychonomic-bulletin-review"></a><h3 class="journal-header" data-group="psychology-psychonomic-bulletin-review">Psychonomic Bulletin &amp; Review</h3>
+                <div id="paper-10-3758-s13423-026-03045-9" class="paper-item paper" data-field="psychology" data-group="psychology-psychonomic-bulletin-review">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">5</span>Exploiting the dynamics of gaze to modulate the evaluation of risky prospects</h4>
+                    <div class="star-rating" data-paper-id="paper-10-3758-s13423-026-03045-9">
+                      <input type="radio" id="star5-paper-10-3758-s13423-026-03045-9" name="rating-paper-10-3758-s13423-026-03045-9" value="5"><label for="star5-paper-10-3758-s13423-026-03045-9">★</label>
+                      <input type="radio" id="star4-paper-10-3758-s13423-026-03045-9" name="rating-paper-10-3758-s13423-026-03045-9" value="4"><label for="star4-paper-10-3758-s13423-026-03045-9">★</label>
+                      <input type="radio" id="star3-paper-10-3758-s13423-026-03045-9" name="rating-paper-10-3758-s13423-026-03045-9" value="3"><label for="star3-paper-10-3758-s13423-026-03045-9">★</label>
+                      <input type="radio" id="star2-paper-10-3758-s13423-026-03045-9" name="rating-paper-10-3758-s13423-026-03045-9" value="2"><label for="star2-paper-10-3758-s13423-026-03045-9">★</label>
+                      <input type="radio" id="star1-paper-10-3758-s13423-026-03045-9" name="rating-paper-10-3758-s13423-026-03045-9" value="1"><label for="star1-paper-10-3758-s13423-026-03045-9">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Le Pelley, M., Newell, B.</p>
+                  <p class='paper-summary'>Two experiments use a gaze-contingent prompt procedure to bias attention toward risky or safe options during a staircase indifference-point task, showing that directed gaze influences risk appetite and that last-fixations (not total dwell time) drive preference, consistent with attentional evidence accumulation models.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.61</span><span><a href='https://doi.org/10.3758/s13423-026-03045-9' target='_blank' rel='noopener noreferrer'>doi.org/10.3758/s13423-026-03045-9</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Abstract Two incentivized experiments ( N = 217) examined how visual attention contributes to the construction of risk preference. Using a staircase procedure in which participants’ choices were titrated to an indifference point between a sure and risky prospect, we find that a gaze-contingent prompt procedure can influence participants’ risk appetite. Our findings show that, on average, a sure offer of 100 points would be viewed as equivalent to a 50% chance of 266 points when gaze is biased toward the risky option, versus a 50% chance of 283 points when biased toward the safe option. Further aspects of our results and procedure confirm that participants genuinely evaluated risk and reward values, with the influence of the gaze-contingent prompt superimposed on this unfolding process of preference construction. Together our results reinforce the importance of last-fixations for driving preference and as such appear inconsistent with mechanistic accounts that rely solely on ‘mere exposure’ or ‘gaze cascades’, since such accounts see the relationship between gaze and choice as mediated by differences in total dwell time – which was not a pattern supported by our data. By contrast, the current findings could be accommodated by sequential sampling models that propose faster accumulation of evidence for attended options.</div>
+                </div>
+                <a id="journal-psychology-journal-of-experimental-psychology-learning-memory-and-cognition"></a><h3 class="journal-header" data-group="psychology-journal-of-experimental-psychology-learning-memory-and-cognition">Journal of Experimental Psychology: Learning, Memory, and Cognition</h3>
+                <div id="paper-10-1037-xlm0001676" class="paper-item paper" data-field="psychology" data-group="psychology-journal-of-experimental-psychology-learning-memory-and-cognition">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">6</span>People optimistically search for favorite images.</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1037-xlm0001676">
+                      <input type="radio" id="star5-paper-10-1037-xlm0001676" name="rating-paper-10-1037-xlm0001676" value="5"><label for="star5-paper-10-1037-xlm0001676">★</label>
+                      <input type="radio" id="star4-paper-10-1037-xlm0001676" name="rating-paper-10-1037-xlm0001676" value="4"><label for="star4-paper-10-1037-xlm0001676">★</label>
+                      <input type="radio" id="star3-paper-10-1037-xlm0001676" name="rating-paper-10-1037-xlm0001676" value="3"><label for="star3-paper-10-1037-xlm0001676">★</label>
+                      <input type="radio" id="star2-paper-10-1037-xlm0001676" name="rating-paper-10-1037-xlm0001676" value="2"><label for="star2-paper-10-1037-xlm0001676">★</label>
+                      <input type="radio" id="star1-paper-10-1037-xlm0001676" name="rating-paper-10-1037-xlm0001676" value="1"><label for="star1-paper-10-1037-xlm0001676">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">van de Wouw, D., McKay, R., Furl, N.</p>
+                  <p class='paper-summary'>This paper investigates sequential search decisions (optimal stopping / &#39;fiancé problem&#39;) and finds that people oversample in image-based tasks due to optimistically biased prior beliefs about future option values, while undersampling in numerical tasks reflects pessimistically biased priors — demonstrated across 10 datasets and formalized with computational modeling.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.57</span><span><a href='https://doi.org/10.1037/xlm0001676' target='_blank' rel='noopener noreferrer'>doi.org/10.1037/xlm0001676</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>In many real-world decisions, options appear sequentially, and choosing an option ends the search. These situations are often described as &quot;fiancé problems,&quot; since one cannot return to a rejected potential marriage partner if a better option is not found. Mathematically optimal decision makers in such scenarios should use prior knowledge about the distribution of option values, such as their expected value and variability, to decide whether continued search is likely to reveal a better option than the one currently available. Previous work shows that people often sample too few options, relative to optimal benchmarks, when searching through numerical economic values such as prices. Recent computational modeling attributes this undersampling to mis-specified, or biased, prior beliefs, whereby participants expect future options to be lower valued than they should. Here, we tested whether biased prior beliefs might also explain the opposite bias: the tendency to sample too many options in image-based searches, such as choosing the most attractive face. In 10 data sets spanning five image-based choice contexts, we replicated oversampling bias in every data set. We applied computational modeling and, across these image-based tasks, most, but not all, participants were best fit by the biased prior model, which expected future option values to be higher than warranted by optimality. Thus, optimistically and pessimistically biased priors may contribute respectively to over- and undersampling biases. These suboptimal search strategies could manifest in real-world decisions such as shopping, choosing dating partners, or evaluating trustworthy job candidates. (PsycInfo Database Record (c) 2026 APA, all rights reserved).</div>
+                </div>
+                <a id="field-neuroscience"></a><h2 class="field-header" data-field="neuroscience" style="color:#3d3a78"><span class="rn">III</span><span class="ft">Neuroscience</span><span class="fc">1 paper</span></h2><a id="journal-neuroscience-plos-computational-biology"></a><h3 class="journal-header" data-group="neuroscience-plos-computational-biology">PLOS Computational Biology</h3>
+                <div id="paper-10-1371-journal-pcbi-1014064" class="paper-item paper" data-field="neuroscience" data-group="neuroscience-plos-computational-biology">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">7</span>Pupil dynamics reflect uncertainty-driven adjustments of probability learning</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1371-journal-pcbi-1014064">
+                      <input type="radio" id="star5-paper-10-1371-journal-pcbi-1014064" name="rating-paper-10-1371-journal-pcbi-1014064" value="5"><label for="star5-paper-10-1371-journal-pcbi-1014064">★</label>
+                      <input type="radio" id="star4-paper-10-1371-journal-pcbi-1014064" name="rating-paper-10-1371-journal-pcbi-1014064" value="4"><label for="star4-paper-10-1371-journal-pcbi-1014064">★</label>
+                      <input type="radio" id="star3-paper-10-1371-journal-pcbi-1014064" name="rating-paper-10-1371-journal-pcbi-1014064" value="3"><label for="star3-paper-10-1371-journal-pcbi-1014064">★</label>
+                      <input type="radio" id="star2-paper-10-1371-journal-pcbi-1014064" name="rating-paper-10-1371-journal-pcbi-1014064" value="2"><label for="star2-paper-10-1371-journal-pcbi-1014064">★</label>
+                      <input type="radio" id="star1-paper-10-1371-journal-pcbi-1014064" name="rating-paper-10-1371-journal-pcbi-1014064" value="1"><label for="star1-paper-10-1371-journal-pcbi-1014064">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Greenhouse-Tucknott, A., Foucault, C., Buot, A., Meyniel, F.</p>
+                  <p class='paper-summary'>This study combines pupillometry with a probability learning task to show that phasic and tonic pupil dilations track distinct uncertainty signals (change-point probability and prior uncertainty, respectively), and that arousal-mediated pupil responses partially mediate how these uncertainty factors influence Bayesian learning rates in a dynamic environment.</p>
+                  <p class="paper-meta"><span>2026-11</span><span>Relevance 0.5</span><span><a href='https://doi.org/10.1371/journal.pcbi.1014064' target='_blank' rel='noopener noreferrer'>doi.org/10.1371/journal.pcbi.1014064</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Adaptive learning in dynamic environments depends on the brain’s ability to represent and respond to uncertainty. Changes in arousal-mediated pupil diameter provide insight into the neural basis of this process. Prior work has focused on magnitude-based inference tasks and revealed that learning is primarily influenced by the detection of change points and the corresponding modulation of arousal. In comparison, the role of arousal systems in learning contexts where changes are harder to detect, such as in probability learning, remains poorly understood. Here, we combined pupillometry with a probability learning task in which human participants estimated a hidden generative probability of stimuli that changed abruptly and unpredictably. A Bayesian ideal observer model was used to estimate trial-by-trial learning rates and two uncertainty-associated factors: change point probability (the probability that the generative process has abruptly changed) and prior uncertainty (about the current beliefs on this generative process). In line with normative theory, participants relied on prior uncertainty to adjust learning rates. Pupil analyses revealed temporally distinct representations of uncertainty, with phasic dilations tracking change point probability and tonic pupil dilations tracking prior uncertainty. Mediation analyses further indicated that both phasic and tonic pupil signals partially carried the effects of change point probability and prior uncertainty on learning, respectively. Critically, high tonic arousal weakened the coupling between phasic pupil responses and change point probability, accompanied by a reduced influence of change point probability on learning. Together, our results demonstrate that probability learning in a dynamic environment is underpinned by computationally rational integration of latent uncertainty factors and its contribution to belief updating,regulated through arousal-associated responses.</div>
+                </div>
+                
+      </div>
+      <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+      <script>
+        let isFilterActive = false;
+
+        // Only show admin controls and allow editing if running locally (file://)
+        if (window.location.protocol === 'file:') {
+          document.getElementById('admin-ui').style.display = 'block';
+        } else {
+          // Disable all radio buttons if not local
+          document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.disabled = true;
+          });
+          // Add a style to make the stars non-interactive
+          const style = document.createElement('style');
+          style.innerHTML = '.star-rating { pointer-events: none; }';
+          document.head.appendChild(style);
+        }
+
+        function toggleTopPicks() {
+          isFilterActive = !isFilterActive;
+          const btn = document.getElementById('filter-btn');
+          const papers = document.querySelectorAll('.paper-item');
+          const journalHeaders = document.querySelectorAll('.journal-header');
+          const fieldHeaders = document.querySelectorAll('.field-header');
+
+          if (isFilterActive) {
+            btn.style.background = '#0b4a6f';
+            btn.style.color = '#ffffff';
+            btn.style.borderColor = '#0b4a6f';
+            btn.innerHTML = '★ Showing top picks (4★+)';
+
+            // Show/hide papers by rating.
+            papers.forEach(paper => {
+              const rating = paper.querySelector('input[type="radio"]:checked')?.value || 0;
+              paper.style.display = parseInt(rating) >= 4 ? 'block' : 'none';
+            });
+
+            // Hide journal sub-headers whose papers are all filtered out.
+            journalHeaders.forEach(header => {
+              const group = header.getAttribute('data-group');
+              const groupPapers = document.querySelectorAll(`.paper-item[data-group="${group}"]`);
+              const anyVisible = Array.from(groupPapers).some(p => p.style.display !== 'none');
+              header.style.display = anyVisible ? 'block' : 'none';
+            });
+
+            // Hide field headers whose whole section is filtered out.
+            fieldHeaders.forEach(header => {
+              const field = header.getAttribute('data-field');
+              const fieldPapers = document.querySelectorAll(`.paper-item[data-field="${field}"]`);
+              const anyVisible = Array.from(fieldPapers).some(p => p.style.display !== 'none');
+              header.style.display = anyVisible ? 'block' : 'none';
+            });
+          } else {
+            btn.style.background = 'transparent';
+            btn.style.color = '#4c525a';
+            btn.style.borderColor = '#cfc8b9';
+            btn.innerHTML = '★ Show top picks (4★+)';
+
+            papers.forEach(p => p.style.display = 'block');
+            journalHeaders.forEach(h => h.style.display = 'block');
+            fieldHeaders.forEach(h => h.style.display = 'block');
+          }
+        }
+
+        function savePage() {
+          // Reset filter before saving so all papers are visible in the source
+          if (isFilterActive) toggleTopPicks();
+
+          // Remove the Save button and admin UI from the saved HTML
+          const adminUI = document.getElementById('admin-ui');
+          adminUI.style.display = 'none';
+          
+          // Update the checked attribute of radio buttons based on their current state
+          document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            if (radio.checked) {
+              radio.setAttribute('checked', 'checked');
+            } else {
+              radio.removeAttribute('checked');
+            }
+          });
+
+          const htmlContent = document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = window.location.pathname.split('/').pop() || 'digest.html';
+          a.click();
+          
+          // Show admin UI again
+          adminUI.style.display = 'block';
+        }
+      </script>
+    </body>
+    </html>
+    
