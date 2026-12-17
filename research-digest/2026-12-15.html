@@ -1,0 +1,437 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+      <link rel="stylesheet" href="../assets/site.css">
+      <style>
+        :root {
+          --paper:#fffdf9; --page:#efece5; --ink:#23272c; --ink-soft:#4c525a;
+          --muted:#8b9099; --rule:#e7e2d7; --rule-strong:#cfc8b9; --accent:#0b4a6f;
+        }
+        html, body { margin:0; }
+        body {
+          background:var(--page); color:var(--ink);
+          font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+          font-size:17px; line-height:1.6;
+          -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+          padding:28px 18px 90px;
+        }
+        .sans { font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; }
+        .sheet {
+          max-width:800px; margin:0 auto; background:var(--paper);
+          padding:60px 68px 76px;
+          border:1px solid var(--rule);
+          box-shadow:0 1px 2px rgba(20,20,30,.04), 0 24px 60px rgba(30,30,45,.07);
+        }
+
+        /* ---- Masthead ---- */
+        .masthead { text-align:center; border-bottom:3px double var(--rule-strong); padding-bottom:24px; }
+        .masthead .eyebrow {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:11px; letter-spacing:.34em; text-transform:uppercase;
+          color:var(--muted); margin:0 0 12px;
+        }
+        .masthead h1 { margin:0; font-size:42px; font-weight:700; letter-spacing:.005em; line-height:1.08; color:#1a1d21; }
+        .masthead .meta {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:13px; letter-spacing:.03em; color:var(--ink-soft); margin:14px 0 0;
+        }
+        .masthead .meta .dot { color:var(--rule-strong); margin:0 9px; }
+
+        /* ---- Toolbar ---- */
+        .toolbar { display:flex; justify-content:center; margin:18px 0 0; }
+        #filter-btn {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          background:transparent; border:1px solid var(--rule-strong); color:var(--ink-soft);
+          padding:7px 15px; border-radius:2px; font-size:12px; letter-spacing:.05em;
+          cursor:pointer; transition:all .18s ease;
+        }
+        #filter-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+        /* ---- Contents (table of contents) ---- */
+        .contents { margin:34px 0 6px; }
+        .contents-title {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          text-align:center; font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+          color:var(--muted); margin:0 0 20px;
+        }
+        .toc-field { margin:0 0 18px; }
+        .toc-fname { font-size:18px; font-weight:600; text-decoration:none; }
+        .toc-fname:hover { text-decoration:underline; }
+        .toc-fcount {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; color:var(--muted); margin-left:8px;
+        }
+        .toc-list { list-style:none; margin:7px 0 0; padding:0; }
+        .toc-row { display:flex; align-items:baseline; padding:2px 0; font-size:15.5px; }
+        .toc-row a { color:var(--ink-soft); text-decoration:none; white-space:nowrap; }
+        .toc-row a:hover { color:var(--accent); }
+        .toc-lead { flex:1; border-bottom:1px dotted var(--rule-strong); margin:0 9px; position:relative; top:-4px; }
+        .toc-row .n {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12.5px; color:var(--muted);
+        }
+
+        /* ---- Field section ---- */
+        .field-header {
+          display:flex; align-items:baseline; gap:15px;
+          margin:64px 0 6px; padding-bottom:10px; border-bottom:2px solid currentColor;
+        }
+        .field-header .rn { font-size:20px; font-weight:600; opacity:.5; }
+        .field-header .ft { font-size:31px; font-weight:700; letter-spacing:.005em; }
+        .field-header .fc {
+          margin-left:auto; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; letter-spacing:.06em; opacity:.6; align-self:center;
+        }
+
+        /* ---- Journal sub-header ---- */
+        .journal-header {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; font-weight:600; letter-spacing:.19em; text-transform:uppercase;
+          color:var(--muted); margin:34px 0 2px;
+        }
+
+        /* ---- Paper entry ---- */
+        .paper { padding:22px 0 24px; border-bottom:1px solid var(--rule); }
+        .paper-head { display:flex; justify-content:space-between; align-items:flex-start; gap:22px; }
+        .paper-title { margin:0; font-size:20px; line-height:1.34; font-weight:600; color:#1c1f23; flex:1; }
+        .paper-title .pn {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:13px; font-weight:600; color:var(--muted); margin-right:9px;
+        }
+        .paper-authors { margin:8px 0 0; font-style:italic; font-size:15.5px; color:var(--ink-soft); }
+        .paper-summary { margin:11px 0 0; font-size:16px; line-height:1.58; color:var(--ink); }
+        .paper-meta {
+          font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:12px; letter-spacing:.02em; color:var(--muted);
+          margin:12px 0 0; display:flex; flex-wrap:wrap; gap:8px 18px;
+        }
+        .paper-meta a { color:var(--accent); text-decoration:none; }
+        .paper-meta a:hover { text-decoration:underline; }
+        .paper-abstract {
+          margin:14px 0 0; padding:1px 0 1px 20px; border-left:2px solid var(--rule-strong);
+          font-size:14.5px; line-height:1.66; color:var(--ink-soft);
+          text-align:justify; hyphens:auto;
+        }
+        .paper-abstract .lbl {
+          display:block; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+          font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+          color:var(--muted); margin:0 0 6px;
+        }
+
+        /* ---- Star rating ---- */
+        .star-rating { display:inline-flex; flex-direction:row-reverse; gap:3px; flex-shrink:0; }
+        .star-rating input { display:none; }
+        .star-rating label { font-size:17px; color:#ded8ca; cursor:pointer; transition:color .1s; }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label { color:#c19a35; }
+
+        /* ---- Admin ---- */
+        .admin-controls { position:fixed; top:20px; right:20px; z-index:1000; display:none; }
+        .save-btn {
+          background:var(--accent); color:#fff; border:none; padding:10px 20px;
+          border-radius:4px; cursor:pointer; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.15);
+        }
+
+        @media print { .admin-controls, .star-rating, .toolbar { display:none !important; }
+          body { background:#fff; padding:0; } .sheet { box-shadow:none; border:none; } }
+        @media (max-width:640px) {
+          .sheet { padding:34px 22px 46px; }
+          .masthead h1 { font-size:31px; }
+          .field-header .ft { font-size:25px; }
+          .field-header .fc { display:none; }
+          .paper-head { flex-direction:column; gap:10px; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="admin-controls" id="admin-ui">
+        <button class="save-btn" onclick="savePage()">💾 Save Ratings</button>
+      </div>
+      <a id="top"></a>
+      <div class="sheet">
+        <header class="masthead">
+          <p class="eyebrow">Maohua Nie · Research Digest</p>
+          <h1>Bi-weekly Research Digest</h1>
+          <p class="meta">01 Dec 2026 – 15 Dec 2026<span class="dot">◆</span>10 papers across 2 fields</p>
+        </header>
+
+        <div class="toolbar">
+          <button id="filter-btn" onclick="toggleTopPicks()">★ Show top picks (4★+)</button>
+        </div>
+
+        <nav class="contents">
+          <p class="contents-title">Contents</p>
+    <div class="toc-field"><a class="toc-fname" href="#field-economics" style="color:#1c5d54">I. Economics</a><span class="toc-fcount">4</span><ul class="toc-list"><li class="toc-row"><a href="#journal-economics-management-science">Management Science</a><span class="toc-lead"></span><span class="n">3</span></li><li class="toc-row"><a href="#journal-economics-journal-of-economic-behavior-organization">Journal of Economic Behavior &amp; Organization</a><span class="toc-lead"></span><span class="n">1</span></li></ul></div><div class="toc-field"><a class="toc-fname" href="#field-psychology" style="color:#8a2b3a">II. Psychology</a><span class="toc-fcount">6</span><ul class="toc-list"><li class="toc-row"><a href="#journal-psychology-journal-of-behavioral-decision-making">Journal of Behavioral Decision Making</a><span class="toc-lead"></span><span class="n">1</span></li><li class="toc-row"><a href="#journal-psychology-psychological-review">Psychological Review</a><span class="toc-lead"></span><span class="n">1</span></li><li class="toc-row"><a href="#journal-psychology-journal-of-economic-psychology">Journal of Economic Psychology</a><span class="toc-lead"></span><span class="n">1</span></li><li class="toc-row"><a href="#journal-psychology-pnas">PNAS</a><span class="toc-lead"></span><span class="n">1</span></li><li class="toc-row"><a href="#journal-psychology-journal-of-mathematical-psychology">Journal of Mathematical Psychology</a><span class="toc-lead"></span><span class="n">1</span></li><li class="toc-row"><a href="#journal-psychology-theory-and-decision">Theory and Decision</a><span class="toc-lead"></span><span class="n">1</span></li></ul></div></nav><a id="field-economics"></a><h2 class="field-header" data-field="economics" style="color:#1c5d54"><span class="rn">I</span><span class="ft">Economics</span><span class="fc">4 papers</span></h2><a id="journal-economics-management-science"></a><h3 class="journal-header" data-group="economics-management-science">Management Science</h3>
+                <div id="paper-10-1287-mnsc-2024-08816" class="paper-item paper" data-field="economics" data-group="economics-management-science">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">1</span>Strategic Uncertainty and Probabilistic Sophistication</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1287-mnsc-2024-08816">
+                      <input type="radio" id="star5-paper-10-1287-mnsc-2024-08816" name="rating-paper-10-1287-mnsc-2024-08816" value="5"><label for="star5-paper-10-1287-mnsc-2024-08816">★</label>
+                      <input type="radio" id="star4-paper-10-1287-mnsc-2024-08816" name="rating-paper-10-1287-mnsc-2024-08816" value="4"><label for="star4-paper-10-1287-mnsc-2024-08816">★</label>
+                      <input type="radio" id="star3-paper-10-1287-mnsc-2024-08816" name="rating-paper-10-1287-mnsc-2024-08816" value="3"><label for="star3-paper-10-1287-mnsc-2024-08816">★</label>
+                      <input type="radio" id="star2-paper-10-1287-mnsc-2024-08816" name="rating-paper-10-1287-mnsc-2024-08816" value="2"><label for="star2-paper-10-1287-mnsc-2024-08816">★</label>
+                      <input type="radio" id="star1-paper-10-1287-mnsc-2024-08816" name="rating-paper-10-1287-mnsc-2024-08816" value="1"><label for="star1-paper-10-1287-mnsc-2024-08816">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Aoyagi, M., Masuda, T., Nishimura, N.</p>
+                  <p class='paper-summary'>Using laboratory experiments with stag hunt and prisoners&#39; dilemma games, the paper finds that subjects frequently violate basic probability rules when assessing strategic uncertainty, and that payoff preferences distort likelihood judgments in ways not seen with Ellsberg urn tasks. This reveals how preferences over outcomes bias the subjective assessment of uncertainty in strategic settings.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.56</span><span><a href='https://doi.org/10.1287/mnsc.2024.08816' target='_blank' rel='noopener noreferrer'>doi.org/10.1287/mnsc.2024.08816</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>This paper uses novel laboratory experiments to study subjects’ assessment of uncertainty resulting from the play of stag hunt and prisoners’ dilemma games by other subjects. We find that the mean reported likelihood of each coordination profile of the games is roughly the same as that of the individual action choice constituting that profile. Furthermore, nearly half of the subjects violate the monotonicity of probability by reporting a strictly higher likelihood for the profile than for the constituent individual action choice. The result contrasts sharply with the individuals’ reported likelihood for the similar events defined by the colors of balls taken from Ellsberg urns, and suggests the impact of preferences over the payoff outcomes on the assessment of uncertainty. This paper was accepted by Yuval Rottenstreich, behavioral economics and decision analysis. Funding: This work was supported by the International Joint Research Promotion Program of Osaka University, the Japan Society for the Promotion of Science [Grants 15H03328, 15H05728, 15K13006, 16H03597, 17K13701, 20H05631, 22H00830, 23K22102, 23530216, 24330064, 21K18429, and 24K04782], and the Joint Usage/Research Center at Institute of Social and Economic Research (ISER), Osaka University Supplemental Material: The online appendices and data files are available at https://doi.org/10.1287/mnsc.2024.08816 .</div>
+                </div>
+                
+                <div id="paper-10-1287-mnsc-2023-04003" class="paper-item paper" data-field="economics" data-group="economics-management-science">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">2</span>A Meta-Analysis of Quasi-Hyperbolic Discounting</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1287-mnsc-2023-04003">
+                      <input type="radio" id="star5-paper-10-1287-mnsc-2023-04003" name="rating-paper-10-1287-mnsc-2023-04003" value="5"><label for="star5-paper-10-1287-mnsc-2023-04003">★</label>
+                      <input type="radio" id="star4-paper-10-1287-mnsc-2023-04003" name="rating-paper-10-1287-mnsc-2023-04003" value="4"><label for="star4-paper-10-1287-mnsc-2023-04003">★</label>
+                      <input type="radio" id="star3-paper-10-1287-mnsc-2023-04003" name="rating-paper-10-1287-mnsc-2023-04003" value="3"><label for="star3-paper-10-1287-mnsc-2023-04003">★</label>
+                      <input type="radio" id="star2-paper-10-1287-mnsc-2023-04003" name="rating-paper-10-1287-mnsc-2023-04003" value="2"><label for="star2-paper-10-1287-mnsc-2023-04003">★</label>
+                      <input type="radio" id="star1-paper-10-1287-mnsc-2023-04003" name="rating-paper-10-1287-mnsc-2023-04003" value="1"><label for="star1-paper-10-1287-mnsc-2023-04003">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Cheung, S., Tymula, A., Wang, X.</p>
+                  <p class='paper-summary'>This paper meta-analyzes 86 studies estimating the β and δ parameters of the quasi-hyperbolic discounting model, finding a present-bias parameter of ~0.938 for money and ~0.750 for non-monetary rewards after correcting for publication bias. It synthesizes evidence on the dominant behavioral economics model of self-control failures and intertemporal preference.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.55</span><span><a href='https://doi.org/10.1287/mnsc.2023.04003' target='_blank' rel='noopener noreferrer'>doi.org/10.1287/mnsc.2023.04003</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>This paper reports a meta-analysis of 86 studies of the two parameters of quasi-hyperbolic ([Formula: see text]) discounting, the dominant model of self-control failures in behavioral economics. The central tenet of the model is that decision makers have a “present bias,” [Formula: see text], for immediate rewards, on top of standard exponential discounting of the future, [Formula: see text]. After correcting for selective reporting, we obtain a meta-analytic estimate of [Formula: see text] for money of 0.938, with 95% confidence interval [0.905, 0.972]. For nonmonetary rewards, our estimate of [Formula: see text] is 0.750, with 95% confidence interval [0.643, 0.857], and there is no evidence of selective reporting. We find that present bias for real effort, although stronger than for money, is weaker than for other rewards such as real consumption. This paper was accepted by Manel Baucells, behavioral economics and decision analysis. Funding: This research was partly supported by the Australian Government through the Australian Research Council’s Centre of Excellence for Children and Families over the Life Course [Project IDs CE140100027 and CE200100025]. S. L. Cheung received financial support from the Australian Research Council [Grant DP160101794]. A. Tymula received financial support from the University of Sydney [Bridging Grant G199763]. Supplemental Material: The online appendix and data files are available at https://doi.org/10.1287/mnsc.2023.04003 .</div>
+                </div>
+                
+                <div id="paper-10-1287-mnsc-2024-06504" class="paper-item paper" data-field="economics" data-group="economics-management-science">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">3</span>Too Good to Be True – Individual and Collective Decision-Making with Misleading Signals</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1287-mnsc-2024-06504">
+                      <input type="radio" id="star5-paper-10-1287-mnsc-2024-06504" name="rating-paper-10-1287-mnsc-2024-06504" value="5"><label for="star5-paper-10-1287-mnsc-2024-06504">★</label>
+                      <input type="radio" id="star4-paper-10-1287-mnsc-2024-06504" name="rating-paper-10-1287-mnsc-2024-06504" value="4"><label for="star4-paper-10-1287-mnsc-2024-06504">★</label>
+                      <input type="radio" id="star3-paper-10-1287-mnsc-2024-06504" name="rating-paper-10-1287-mnsc-2024-06504" value="3"><label for="star3-paper-10-1287-mnsc-2024-06504">★</label>
+                      <input type="radio" id="star2-paper-10-1287-mnsc-2024-06504" name="rating-paper-10-1287-mnsc-2024-06504" value="2"><label for="star2-paper-10-1287-mnsc-2024-06504">★</label>
+                      <input type="radio" id="star1-paper-10-1287-mnsc-2024-06504" name="rating-paper-10-1287-mnsc-2024-06504" value="1"><label for="star1-paper-10-1287-mnsc-2024-06504">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Fehrler, S., Hochleitner, A., Janas, M.</p>
+                  <p class='paper-summary'>This experimental study examines how people make decisions when signals can be correlated and misleading (like fake reviews), finding poor performance and exploring how complexity affects honesty in group settings. It tests whether individuals and groups can achieve the sophistication needed to avoid being misled by an abundance of correlated evidence.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.54</span><span><a href='https://doi.org/10.1287/mnsc.2024.06504' target='_blank' rel='noopener noreferrer'>doi.org/10.1287/mnsc.2024.06504</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>In many situations, an abundance of misleading evidence—such as fake customer reviews—can lead to false or deceptive conclusions. We experimentally investigate individual and collective decision-making in an information structure in which signals can be correlated, depending on the state of the world. In this setting, too much evidence pointing in one direction has the potential to mislead, necessitating a level of sophistication for rational decision-making. Overall, participants’ performance is poor with only small differences in collective and individual decision-making accuracy. Interestingly, the more complex environment tends to encourage greater honesty within heterogeneous groups than a benchmark setting with independent signals, thus corroborating a rather subtle game-theoretic prediction. This paper was accepted by Dorothea Kübler, behavioral economics and decision analysis. Funding: The authors received financial support from Tamkeen under NYU Abu Dhabi Research Institute Award CG005, from the Juniorprofessorenprogramm Baden-Württemberg, and from the Federal Ministry of Labour and Social Affairs (Germany) through the funding network Interdisciplinary Social Policy Research (BMAS-FIS). Supplemental Material: The online appendix and data files are available at https://doi.org/10.1287/mnsc.2024.06504 .</div>
+                </div>
+                <a id="journal-economics-journal-of-economic-behavior-organization"></a><h3 class="journal-header" data-group="economics-journal-of-economic-behavior-organization">Journal of Economic Behavior &amp; Organization</h3>
+                <div id="paper-10-1016-j-jebo-2026-107792" class="paper-item paper" data-field="economics" data-group="economics-journal-of-economic-behavior-organization">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">4</span>Adaptation through experience or description? Evidence from an experiment on efficient coding</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1016-j-jebo-2026-107792">
+                      <input type="radio" id="star5-paper-10-1016-j-jebo-2026-107792" name="rating-paper-10-1016-j-jebo-2026-107792" value="5"><label for="star5-paper-10-1016-j-jebo-2026-107792">★</label>
+                      <input type="radio" id="star4-paper-10-1016-j-jebo-2026-107792" name="rating-paper-10-1016-j-jebo-2026-107792" value="4"><label for="star4-paper-10-1016-j-jebo-2026-107792">★</label>
+                      <input type="radio" id="star3-paper-10-1016-j-jebo-2026-107792" name="rating-paper-10-1016-j-jebo-2026-107792" value="3"><label for="star3-paper-10-1016-j-jebo-2026-107792">★</label>
+                      <input type="radio" id="star2-paper-10-1016-j-jebo-2026-107792" name="rating-paper-10-1016-j-jebo-2026-107792" value="2"><label for="star2-paper-10-1016-j-jebo-2026-107792">★</label>
+                      <input type="radio" id="star1-paper-10-1016-j-jebo-2026-107792" name="rating-paper-10-1016-j-jebo-2026-107792" value="1"><label for="star1-paper-10-1016-j-jebo-2026-107792">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Frydman, C., Jin, L.</p>
+                  <p class='paper-summary'>This pre-registered experiment tests whether descriptive information about payoff distributions (versus experiential learning) shapes behavior consistent with efficient coding, finding strong replication of efficient coding effects but minimal impact of providing descriptive prior information. Results suggest experience quickly dominates descriptive information in allocating perceptual/cognitive coding resources.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.45</span><span><a href='https://doi.org/10.1016/j.jebo.2026.107792' target='_blank' rel='noopener noreferrer'>doi.org/10.1016/j.jebo.2026.107792</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>The principle of efficient coding implies that the perception of monetary payoffs is shaped by the decision maker’s prior beliefs. Specifically, payoffs that the decision maker expects to encounter more frequently should be perceived more accurately. Most previous tests of efficient coding rely on the decision maker’s experience to shape the prior. We conduct a pre-registered experiment to test whether descriptive information about the prior affects behavior in a manner consistent with efficient coding. We randomize whether participants receive this information at the start of the experiment. We find strong evidence of efficient coding, which replicates earlier work using a similar experimental design. However, we detect only a minimal effect of information provision on behavior. Our results are consistent with the hypothesis that experience quickly crowds out any effect of descriptive information on the optimal allocation of coding resources.</div>
+                </div>
+                <a id="field-psychology"></a><h2 class="field-header" data-field="psychology" style="color:#8a2b3a"><span class="rn">II</span><span class="ft">Psychology</span><span class="fc">6 papers</span></h2><a id="journal-psychology-journal-of-behavioral-decision-making"></a><h3 class="journal-header" data-group="psychology-journal-of-behavioral-decision-making">Journal of Behavioral Decision Making</h3>
+                <div id="paper-10-1002-bdm-70104" class="paper-item paper" data-field="psychology" data-group="psychology-journal-of-behavioral-decision-making">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">5</span>Domain‐Dependent Effects of Amount Ambiguity on Intertemporal Choice: Evidence From Computational Modeling</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1002-bdm-70104">
+                      <input type="radio" id="star5-paper-10-1002-bdm-70104" name="rating-paper-10-1002-bdm-70104" value="5"><label for="star5-paper-10-1002-bdm-70104">★</label>
+                      <input type="radio" id="star4-paper-10-1002-bdm-70104" name="rating-paper-10-1002-bdm-70104" value="4"><label for="star4-paper-10-1002-bdm-70104">★</label>
+                      <input type="radio" id="star3-paper-10-1002-bdm-70104" name="rating-paper-10-1002-bdm-70104" value="3"><label for="star3-paper-10-1002-bdm-70104">★</label>
+                      <input type="radio" id="star2-paper-10-1002-bdm-70104" name="rating-paper-10-1002-bdm-70104" value="2"><label for="star2-paper-10-1002-bdm-70104">★</label>
+                      <input type="radio" id="star1-paper-10-1002-bdm-70104" name="rating-paper-10-1002-bdm-70104" value="1"><label for="star1-paper-10-1002-bdm-70104">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Sui, X., Zhao, Y., Yu, Y., Rao, L.</p>
+                  <p class='paper-summary'>Three studies examine how ambiguity in outcome magnitudes affects intertemporal choice differently in gain vs. loss domains, finding ambiguity aversion for gains and ambiguity seeking for losses; computational models incorporating an amount-ambiguity parameter (quasi-hyperbolic with Bayesian estimation) best account for these domain-dependent effects.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.6</span><span><a href='https://doi.org/10.1002/bdm.70104' target='_blank' rel='noopener noreferrer'>doi.org/10.1002/bdm.70104</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>ABSTRACT Although prior research has documented aversion to time ambiguity, considerably less is known about how individuals respond to ambiguity in outcome magnitudes across gain and loss domains. Across three studies, we investigated attitudes toward amount ambiguity in intertemporal choice and developed computational models that explicitly incorporate such attitudes. In Study 1, we examined how increasing ambiguity in the delayed option affected preferences in gain and loss domains. Greater amount ambiguity reduced preferences for the delayed option in the gain domain but increased such preferences in the loss domain. In Study 2, participants chose between immediate and delayed options, and we modeled their choices using discounting and attribute‐wise models that incorporated amount‐ambiguity attitudes. Hierarchical Bayesian estimation showed that the quasi‐hyperbolic model with an amount‐ambiguity parameter provided the best fit among the other candidate models. The estimated amount‐ambiguity parameter was significantly negative in the gain domain, indicating ambiguity aversion, and significantly positive in the loss domain, reflecting ambiguity seeking. In Study 3, these findings were largely replicated using a within‐subjects, incentive‐compatible design. A mini meta‐analysis of Studies 2 and 3 indicated that the amount ambiguity attitude was uncorrelated with the temporal discounting rate, suggesting that sensitivity to amount ambiguity reflects a psychological process distinct from delay discounting. Overall, these results demonstrate that amount‐ambiguity attitude systematically shapes intertemporal choice in a domain‐dependent manner and underscore the value of computational modeling for disentangling its underlying mechanisms.</div>
+                </div>
+                <a id="journal-psychology-psychological-review"></a><h3 class="journal-header" data-group="psychology-psychological-review">Psychological Review</h3>
+                <div id="paper-10-1037-rev0000657" class="paper-item paper" data-field="psychology" data-group="psychology-psychological-review">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">6</span>Differences in evidence representations give rise to the illusion of collapsing choice boundaries.</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1037-rev0000657">
+                      <input type="radio" id="star5-paper-10-1037-rev0000657" name="rating-paper-10-1037-rev0000657" value="5"><label for="star5-paper-10-1037-rev0000657">★</label>
+                      <input type="radio" id="star4-paper-10-1037-rev0000657" name="rating-paper-10-1037-rev0000657" value="4"><label for="star4-paper-10-1037-rev0000657">★</label>
+                      <input type="radio" id="star3-paper-10-1037-rev0000657" name="rating-paper-10-1037-rev0000657" value="3"><label for="star3-paper-10-1037-rev0000657">★</label>
+                      <input type="radio" id="star2-paper-10-1037-rev0000657" name="rating-paper-10-1037-rev0000657" value="2"><label for="star2-paper-10-1037-rev0000657">★</label>
+                      <input type="radio" id="star1-paper-10-1037-rev0000657" name="rating-paper-10-1037-rev0000657" value="1"><label for="star1-paper-10-1037-rev0000657">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Zhao, B., Turner, B., Wang, Y., King, N., Kvam, P.</p>
+                  <p class='paper-summary'>The paper shows that the empirical signature used to support collapsing decision boundaries can emerge from fixed-threshold accumulator models, creating an &#39;illusion&#39; of collapsing boundaries when diffusion models are misspecified — with implications for parameter inference about drift rates and thresholds.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.59</span><span><a href='https://doi.org/10.1037/rev0000657' target='_blank' rel='noopener noreferrer'>doi.org/10.1037/rev0000657</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Collapsing choice boundaries, where the criterion a person applies to make a decision gets less strict over time, are a key mechanism thought to underpin decisions under time pressure. However, previous work on collapsing boundaries has taken for granted that decisions are driven by a balance of evidence between options, as in diffusion decision models. In this article, we demonstrate that the key empirical pattern used to justify collapsing boundaries-where slower decisions are made based on a smaller difference in evidence between choice options-can arise from accumulator models with fixed thresholds. Through mathematical analysis, simulations, and reanalyses of three behavioral data sets, we show that fitting diffusion decision models to data generated by accumulator models systematically favors collapsing-boundary models, even when the true boundary is static-a phenomenon we refer to as the collapsing-boundary illusion. We further reveal that model mismatch not only distorts inferences about time-dependent thresholds but also confounds estimates of between-condition differences of psychologically distinct parameters such as drift rates and decision boundaries. Furthermore, our results suggest that models with and without collapsing boundaries may be difficult to distinguish under relatively common models and experimental designs. Taken together, our results call for caution when interpreting inferences about decision boundaries and indicate that researchers should consider alternative assumptions about evidence representation rather than relying on a single framework. (PsycInfo Database Record (c) 2026 APA, all rights reserved).</div>
+                </div>
+                <a id="journal-psychology-journal-of-economic-psychology"></a><h3 class="journal-header" data-group="psychology-journal-of-economic-psychology">Journal of Economic Psychology</h3>
+                <div id="paper-10-1016-j-joep-2026-102953" class="paper-item paper" data-field="psychology" data-group="psychology-journal-of-economic-psychology">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">7</span>Tailoring behavioral interventions: The roles of numeracy and the motivational mind</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1016-j-joep-2026-102953">
+                      <input type="radio" id="star5-paper-10-1016-j-joep-2026-102953" name="rating-paper-10-1016-j-joep-2026-102953" value="5"><label for="star5-paper-10-1016-j-joep-2026-102953">★</label>
+                      <input type="radio" id="star4-paper-10-1016-j-joep-2026-102953" name="rating-paper-10-1016-j-joep-2026-102953" value="4"><label for="star4-paper-10-1016-j-joep-2026-102953">★</label>
+                      <input type="radio" id="star3-paper-10-1016-j-joep-2026-102953" name="rating-paper-10-1016-j-joep-2026-102953" value="3"><label for="star3-paper-10-1016-j-joep-2026-102953">★</label>
+                      <input type="radio" id="star2-paper-10-1016-j-joep-2026-102953" name="rating-paper-10-1016-j-joep-2026-102953" value="2"><label for="star2-paper-10-1016-j-joep-2026-102953">★</label>
+                      <input type="radio" id="star1-paper-10-1016-j-joep-2026-102953" name="rating-paper-10-1016-j-joep-2026-102953" value="1"><label for="star1-paper-10-1016-j-joep-2026-102953">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Peters, E.</p>
+                  <p class='paper-summary'>This paper introduces a &#39;Motivational Mind&#39; framework arguing that both objective numeracy and numeric confidence jointly predict who exhibits numeric biases and benefits from behavioral interventions, with mechanisms including affect heuristics, persistence, and negative emotion toward numerically complex options.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.5</span><span><a href='https://doi.org/10.1016/j.joep.2026.102953' target='_blank' rel='noopener noreferrer'>doi.org/10.1016/j.joep.2026.102953</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Numeracy (defined as the ability to understand and use probabilistic and other numeric information) predicts large differences in financial outcomes, health status, subjective wellbeing, and decision processes. These effects are well-documented and some causal studies exist. However, objective numeracy alone is not enough to explain who benefits from behavioral interventions. Here, I introduce the Motivational Mind framework, which argues that numeric confidence (i.e., people&#39;s beliefs about their own mathematical ability) is a distinct construct that also interacts with objective numeracy to predict decision-making processes and outcomes. The framework builds on Kahneman&#39;s dual-process framework, while reconsidering the assumption of universality embedded in the heuristics-and-biases program. I propose that these two numeric competencies—objective numeracy and numeric confidence—together predict who shows which numeric biases and why. Outcome anomalies particularly concentrate in two counterintuitive cells: high-ability/low-confidence people who have skills that go unused, and high-confidence/low-ability individuals whose motivated engagement goes unsupported by skill. Three psychological mechanisms are consistent with what we know about these constructs: (1) the more numerate derive greater affective meaning from numeric comparisons, highlighting effects of the affect heuristic in the numeric domain; (2) numeric confidence drives persistence and deployment of ability; and (3) math-generated negative emotion leads lower-confidence people to undervalue numerically complex options. I then reframe four evidence-based interventions as mechanism-targeted strategies that predict differential individual-difference benefits. I close with a research agenda identifying critical gaps, including the need for heterogeneous treatment-effects tests in field settings and for more causal testing, especially with numeric confidence.</div>
+                </div>
+                <a id="journal-psychology-pnas"></a><h3 class="journal-header" data-group="psychology-pnas">PNAS</h3>
+                <div id="paper-10-1073-pnas-2538054123" class="paper-item paper" data-field="psychology" data-group="psychology-pnas">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">8</span>Agency boosts sensitivity to social interactions through active information seeking</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1073-pnas-2538054123">
+                      <input type="radio" id="star5-paper-10-1073-pnas-2538054123" name="rating-paper-10-1073-pnas-2538054123" value="5"><label for="star5-paper-10-1073-pnas-2538054123">★</label>
+                      <input type="radio" id="star4-paper-10-1073-pnas-2538054123" name="rating-paper-10-1073-pnas-2538054123" value="4"><label for="star4-paper-10-1073-pnas-2538054123">★</label>
+                      <input type="radio" id="star3-paper-10-1073-pnas-2538054123" name="rating-paper-10-1073-pnas-2538054123" value="3"><label for="star3-paper-10-1073-pnas-2538054123">★</label>
+                      <input type="radio" id="star2-paper-10-1073-pnas-2538054123" name="rating-paper-10-1073-pnas-2538054123" value="2"><label for="star2-paper-10-1073-pnas-2538054123">★</label>
+                      <input type="radio" id="star1-paper-10-1073-pnas-2538054123" name="rating-paper-10-1073-pnas-2538054123" value="1"><label for="star1-paper-10-1073-pnas-2538054123">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Liang, Q., Su, Z., Varrier, R., Jolly, E., Finn, E.</p>
+                  <p class='paper-summary'>Participants either actively controlled or passively observed dot movements and judged whether a social interaction (chasing) was occurring; active participation lowered detection thresholds and increased drift rates in a drift-diffusion model, with more exploratory mouse movements predicting greater sensitivity. The study links agency and active information seeking to accelerated evidence accumulation in social signal detection.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.43</span><span><a href='https://doi.org/10.1073/pnas.2538054123' target='_blank' rel='noopener noreferrer'>doi.org/10.1073/pnas.2538054123</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Humans use visual information to detect social interactions not only between others, but also—and more importantly—between themselves and others. How does sensitivity to social information differ when we are passively watching others versus participating in a potential interaction ourselves? In this study, we created simple visual scenes with varying levels of evidence for a social interaction between two agents, represented as dots. Participants either actively participated in the scene by controlling one of the dots with their mouse or passively observed the two dots’ movements, then reported whether one dot was chasing the other (social) or the two were moving independently (nonsocial). Active participation increased the frequency of “social” reports and lowered participants’ threshold for detecting an interaction, indicating heightened sensitivity to social information; these differences persisted even when visual input was perfectly matched. Drift-diffusion modeling of self-paced responses revealed a significantly higher drift rate in the active condition, suggesting that faster evidence accumulation was related to the boost in sensitivity. Further analysis of mouse trajectories showed that participants who engaged in more exploratory, information-seeking movements (i.e., heading toward the other agent during a possible chase) exhibited lower thresholds for social signal detection in active scenarios and larger differences between active and passive conditions. These findings demonstrate that agency boosts sensitivity to social interaction by enabling active information sampling and accelerating evidence accumulation, highlighting the importance of agency for understanding human social cognition and the need for computational approaches to uncover the underlying mechanisms.</div>
+                </div>
+                <a id="journal-psychology-journal-of-mathematical-psychology"></a><h3 class="journal-header" data-group="psychology-journal-of-mathematical-psychology">Journal of Mathematical Psychology</h3>
+                <div id="paper-10-1016-j-jmp-2026-103016" class="paper-item paper" data-field="psychology" data-group="psychology-journal-of-mathematical-psychology">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">9</span>Structural identifiability of Order-of-Processing models: When do different cognitive architectures generate identical response time distributions</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1016-j-jmp-2026-103016">
+                      <input type="radio" id="star5-paper-10-1016-j-jmp-2026-103016" name="rating-paper-10-1016-j-jmp-2026-103016" value="5"><label for="star5-paper-10-1016-j-jmp-2026-103016">★</label>
+                      <input type="radio" id="star4-paper-10-1016-j-jmp-2026-103016" name="rating-paper-10-1016-j-jmp-2026-103016" value="4"><label for="star4-paper-10-1016-j-jmp-2026-103016">★</label>
+                      <input type="radio" id="star3-paper-10-1016-j-jmp-2026-103016" name="rating-paper-10-1016-j-jmp-2026-103016" value="3"><label for="star3-paper-10-1016-j-jmp-2026-103016">★</label>
+                      <input type="radio" id="star2-paper-10-1016-j-jmp-2026-103016" name="rating-paper-10-1016-j-jmp-2026-103016" value="2"><label for="star2-paper-10-1016-j-jmp-2026-103016">★</label>
+                      <input type="radio" id="star1-paper-10-1016-j-jmp-2026-103016" name="rating-paper-10-1016-j-jmp-2026-103016" value="1"><label for="star1-paper-10-1016-j-jmp-2026-103016">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Khodami, A.</p>
+                  <p class='paper-summary'>This paper examines the inverse problem in Order-of-Processing models—when can underlying cognitive process parameters be uniquely recovered from observed response-time distributions?—using mathematical tools like Laplace transforms and symmetry groups. It provides theoretical guidance on identifiability and practical recommendations for researchers using RT-based cognitive architecture models.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.37</span><span><a href='https://doi.org/10.1016/j.jmp.2026.103016' target='_blank' rel='noopener noreferrer'>doi.org/10.1016/j.jmp.2026.103016</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>The Order-of-Processing (OP) method, introduced by Goldstein and Fisher in 1991, provides a powerful framework for deriving response-time distributions from stochastic network models of cognitive architecture. While the forward problem—predicting response-time distributions from a hypothesised network structure and process parameters—is well understood, the inverse problem remains unexamined: given an observed response-time distribution, when can researchers uniquely recover the underlying rate parameters, and when can they not? This work studies a restricted path-based subclass of OP models and develops a theory of structural identifiability for that subclass using moment-generating functions, Laplace-transform arguments, and diagram symmetries. The work shows that, under stated regularity and no-cancellation conditions, the multiset of rate parameters is generically recoverable from the reduced rational transform, whereas assignment of those rates to specific process labels can fail whenever the OP diagram contains nontrivial permutation symmetries. The work formalises the symmetry group of an OP diagram, show how its action induces observationally equivalent parameter assignments, and distinguish this within-framework non-identifiability from the broader serial–parallel mimicry problem. Applications to visual-search architectures illustrate symmetric, asymmetric, and partially symmetric cases and clarify the inferential scope of OPM-based analyses. The results provide practical guidance on when additional constraints or experimentally induced asymmetries are needed before fitted OPM parameters can be interpreted psychologically.</div>
+                </div>
+                <a id="journal-psychology-theory-and-decision"></a><h3 class="journal-header" data-group="psychology-theory-and-decision">Theory and Decision</h3>
+                <div id="paper-10-1007-s11238-026-10174-z" class="paper-item paper" data-field="psychology" data-group="psychology-theory-and-decision">
+                  <div class="paper-head">
+                    <h4 class="paper-title"><span class="pn">10</span>Approximate Bayesian updating with complex clues</h4>
+                    <div class="star-rating" data-paper-id="paper-10-1007-s11238-026-10174-z">
+                      <input type="radio" id="star5-paper-10-1007-s11238-026-10174-z" name="rating-paper-10-1007-s11238-026-10174-z" value="5"><label for="star5-paper-10-1007-s11238-026-10174-z">★</label>
+                      <input type="radio" id="star4-paper-10-1007-s11238-026-10174-z" name="rating-paper-10-1007-s11238-026-10174-z" value="4"><label for="star4-paper-10-1007-s11238-026-10174-z">★</label>
+                      <input type="radio" id="star3-paper-10-1007-s11238-026-10174-z" name="rating-paper-10-1007-s11238-026-10174-z" value="3"><label for="star3-paper-10-1007-s11238-026-10174-z">★</label>
+                      <input type="radio" id="star2-paper-10-1007-s11238-026-10174-z" name="rating-paper-10-1007-s11238-026-10174-z" value="2"><label for="star2-paper-10-1007-s11238-026-10174-z">★</label>
+                      <input type="radio" id="star1-paper-10-1007-s11238-026-10174-z" name="rating-paper-10-1007-s11238-026-10174-z" value="1"><label for="star1-paper-10-1007-s11238-026-10174-z">★</label>
+                    </div>
+                  </div>
+                  <p class="paper-authors">Yanagita, S.</p>
+                  <p class='paper-summary'>The paper examines how people approximate Bayesian belief updating when faced with complex or compound cues, investigating the cognitive mechanisms underlying probabilistic reasoning under uncertainty.</p>
+                  <p class="paper-meta"><span>2026-12</span><span>Relevance 0.32</span><span><a href='https://doi.org/10.1007/s11238-026-10174-z' target='_blank' rel='noopener noreferrer'>doi.org/10.1007/s11238-026-10174-z</a></span></p>
+                  <div class="paper-abstract"><span class="lbl">Abstract</span>Not available.</div>
+                </div>
+                
+      </div>
+      <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+      <script>
+        let isFilterActive = false;
+
+        // Only show admin controls and allow editing if running locally (file://)
+        if (window.location.protocol === 'file:') {
+          document.getElementById('admin-ui').style.display = 'block';
+        } else {
+          // Disable all radio buttons if not local
+          document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.disabled = true;
+          });
+          // Add a style to make the stars non-interactive
+          const style = document.createElement('style');
+          style.innerHTML = '.star-rating { pointer-events: none; }';
+          document.head.appendChild(style);
+        }
+
+        function toggleTopPicks() {
+          isFilterActive = !isFilterActive;
+          const btn = document.getElementById('filter-btn');
+          const papers = document.querySelectorAll('.paper-item');
+          const journalHeaders = document.querySelectorAll('.journal-header');
+          const fieldHeaders = document.querySelectorAll('.field-header');
+
+          if (isFilterActive) {
+            btn.style.background = '#0b4a6f';
+            btn.style.color = '#ffffff';
+            btn.style.borderColor = '#0b4a6f';
+            btn.innerHTML = '★ Showing top picks (4★+)';
+
+            // Show/hide papers by rating.
+            papers.forEach(paper => {
+              const rating = paper.querySelector('input[type="radio"]:checked')?.value || 0;
+              paper.style.display = parseInt(rating) >= 4 ? 'block' : 'none';
+            });
+
+            // Hide journal sub-headers whose papers are all filtered out.
+            journalHeaders.forEach(header => {
+              const group = header.getAttribute('data-group');
+              const groupPapers = document.querySelectorAll(`.paper-item[data-group="${group}"]`);
+              const anyVisible = Array.from(groupPapers).some(p => p.style.display !== 'none');
+              header.style.display = anyVisible ? 'block' : 'none';
+            });
+
+            // Hide field headers whose whole section is filtered out.
+            fieldHeaders.forEach(header => {
+              const field = header.getAttribute('data-field');
+              const fieldPapers = document.querySelectorAll(`.paper-item[data-field="${field}"]`);
+              const anyVisible = Array.from(fieldPapers).some(p => p.style.display !== 'none');
+              header.style.display = anyVisible ? 'block' : 'none';
+            });
+          } else {
+            btn.style.background = 'transparent';
+            btn.style.color = '#4c525a';
+            btn.style.borderColor = '#cfc8b9';
+            btn.innerHTML = '★ Show top picks (4★+)';
+
+            papers.forEach(p => p.style.display = 'block');
+            journalHeaders.forEach(h => h.style.display = 'block');
+            fieldHeaders.forEach(h => h.style.display = 'block');
+          }
+        }
+
+        function savePage() {
+          // Reset filter before saving so all papers are visible in the source
+          if (isFilterActive) toggleTopPicks();
+
+          // Remove the Save button and admin UI from the saved HTML
+          const adminUI = document.getElementById('admin-ui');
+          adminUI.style.display = 'none';
+          
+          // Update the checked attribute of radio buttons based on their current state
+          document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            if (radio.checked) {
+              radio.setAttribute('checked', 'checked');
+            } else {
+              radio.removeAttribute('checked');
+            }
+          });
+
+          const htmlContent = document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = window.location.pathname.split('/').pop() || 'digest.html';
+          a.click();
+          
+          // Show admin UI again
+          adminUI.style.display = 'block';
+        }
+      </script>
+    </body>
+    </html>
+    
